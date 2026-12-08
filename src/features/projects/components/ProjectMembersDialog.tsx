@@ -7,14 +7,14 @@ import {
   Divider,
   Stack,
   Typography,
-} from "@mui/material";
+} from '@mui/material';
 
 import {
   dialogContentSx,
   dialogHeaderSx,
   dialogTitleSx,
-} from "../../../components/page/pageStyles";
-import type { ProjectMember } from "../api/projectApi";
+} from '../../../components/page/pageStyles';
+import type { ProjectMember } from '../api/projectApi';
 
 interface ProjectMembersDialogProps {
   open: boolean;
@@ -28,15 +28,25 @@ export function ProjectMembersDialog({
   onClose,
 }: ProjectMembersDialogProps) {
   const managers = members.filter((member) =>
-    member.roles.some((role) => role.name === "PROJECT_MANAGER"),
+    member.roles.some((role) => role.name === 'PROJECT_MANAGER'),
   );
 
   const projectMembers = members.filter(
-    (member) => !member.roles.some((role) => role.name === "PROJECT_MANAGER"),
+    (member) => !member.roles.some((role) => role.name === 'PROJECT_MANAGER'),
   );
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+    <Dialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      sx={{
+        '& .MuiDialog-paper': {
+          backgroundColor: 'surface.content',
+        },
+      }}
+    >
       <DialogTitle sx={dialogHeaderSx}>
         <Typography variant="h5" sx={dialogTitleSx}>
           Project members
@@ -67,9 +77,15 @@ export function ProjectMembersDialog({
                     key={member.userId}
                     direction="row"
                     spacing={1.5}
-                    sx={{ alignItems: "center" }}
+                    sx={{ alignItems: 'center' }}
                   >
-                    <Avatar alt={member.name}>
+                    <Avatar
+                      alt={member.name}
+                      sx={{
+                        bgcolor: 'brand.cta',
+                        color: 'secondary.contrastText',
+                      }}
+                    >
                       {member.name.charAt(0).toUpperCase()}
                     </Avatar>
 
@@ -88,7 +104,7 @@ export function ProjectMembersDialog({
             )}
           </Box>
 
-          <Divider />
+          <Divider sx={{ borderColor: 'surface.border' }} />
 
           <Box>
             <Typography
@@ -112,9 +128,15 @@ export function ProjectMembersDialog({
                     key={member.userId}
                     direction="row"
                     spacing={1.5}
-                    sx={{ alignItems: "center" }}
+                    sx={{ alignItems: 'center' }}
                   >
-                    <Avatar alt={member.name}>
+                    <Avatar
+                      alt={member.name}
+                      sx={{
+                        bgcolor: 'brand.cta',
+                        color: 'secondary.contrastText',
+                      }}
+                    >
                       {member.name.charAt(0).toUpperCase()}
                     </Avatar>
 

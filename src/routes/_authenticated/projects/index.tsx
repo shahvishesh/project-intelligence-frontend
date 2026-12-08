@@ -1,9 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useQuery } from '@tanstack/react-query';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import {
   Box,
   Chip,
-  Paper,
   Stack,
   Table,
   TableBody,
@@ -15,25 +14,21 @@ import {
   Typography,
   IconButton,
   Button,
-} from "@mui/material";
-import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+} from '@mui/material';
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import {
   dataTableActionsCellSx,
   dataTableContainerSx,
   dataTableEmptyStateCellSx,
   dataTableHeadRowSx,
   dataTablePrimaryCellSx,
-} from "../../../components/table/tableStyles";
-import {
-  pageContentPaperSx,
-  pageHeaderPaperSx,
-  pageHeaderTitleSx,
-} from "../../../components/page/pageStyles";
-import { getProjects } from "../../../features/projects/api/projectApi";
-import { getProjectStatusColor } from "../../../features/projects/utils/projectStatus";
-import { useAuthorization } from "../../../features/auth/hooks/useAuthorization";
+} from '../../../components/table/tableStyles';
+import { pageHeaderTitleSx } from '../../../components/page/pageStyles';
+import { getProjects } from '../../../features/projects/api/projectApi';
+import { getProjectStatusColor } from '../../../features/projects/utils/projectStatus';
+import { useAuthorization } from '../../../features/auth/hooks/useAuthorization';
 
-export const Route = createFileRoute("/_authenticated/projects/")({
+export const Route = createFileRoute('/_authenticated/projects/')({
   component: ProjectsPage,
 });
 
@@ -42,19 +37,25 @@ function ProjectsPage() {
   const { can } = useAuthorization();
 
   const projectsQuery = useQuery({
-    queryKey: ["projects"],
+    queryKey: ['projects'],
     queryFn: getProjects,
   });
 
   return (
     <Box>
-      <Paper variant="outlined" sx={pageHeaderPaperSx}>
+      <Box
+        sx={{
+          px: { xs: 1, sm: 2 },
+          pt: { xs: 1, sm: 2 },
+          pb: 3,
+        }}
+      >
         <Stack
           direction="row"
           spacing={2}
           sx={{
-            alignItems: "flex-start",
-            justifyContent: "space-between",
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
           }}
         >
           <Stack spacing={0.25}>
@@ -67,12 +68,19 @@ function ProjectsPage() {
             </Typography>
           </Stack>
 
-          {can("PROJECT_CREATE") && (
+          {can('PROJECT_CREATE') && (
             <Button
               variant="contained"
+              sx={{
+                bgcolor: 'brand.cta',
+                color: 'secondary.contrastText',
+                '&:hover': {
+                  bgcolor: 'brand.ctaHover',
+                },
+              }}
               onClick={() =>
                 navigate({
-                  to: "/projects/create",
+                  to: '/projects/create',
                 })
               }
             >
@@ -80,9 +88,9 @@ function ProjectsPage() {
             </Button>
           )}
         </Stack>
-      </Paper>
+      </Box>
 
-      <Paper variant="outlined" sx={pageContentPaperSx}>
+      <Box>
         {projectsQuery.isPending && (
           <Box sx={{ p: 3 }}>
             <Typography color="text.secondary">Loading projects...</Typography>
@@ -131,15 +139,15 @@ function ProjectsPage() {
                             color="text.secondary"
                             noWrap
                             sx={{
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
                             }}
                           >
                             {project.description}
                           </Typography>
                         </Tooltip>
                       ) : (
-                        "—"
+                        '—'
                       )}
                     </TableCell>
 
@@ -148,6 +156,19 @@ function ProjectsPage() {
                         label={project.status}
                         size="small"
                         color={getProjectStatusColor(project.status)}
+                        sx={
+                          project.status === 'ACTIVE'
+                            ? {
+                                bgcolor: 'status.active',
+                                color: 'status.activeText',
+                              }
+                            : project.status === 'PLANNED'
+                              ? {
+                                  bgcolor: 'status.planned',
+                                  color: 'status.plannedText',
+                                }
+                              : undefined
+                        }
                       />
                     </TableCell>
 
@@ -158,14 +179,14 @@ function ProjectsPage() {
                     <TableCell>
                       {project.endDate
                         ? new Date(project.endDate).toLocaleDateString()
-                        : "—"}
+                        : '—'}
                     </TableCell>
                     <TableCell sx={dataTableActionsCellSx}>
                       <Tooltip title="View project">
                         <IconButton
                           onClick={() =>
                             navigate({
-                              to: "/projects/$projectId",
+                              to: '/projects/$projectId',
                               params: {
                                 projectId: String(project.id),
                               },
@@ -196,7 +217,7 @@ function ProjectsPage() {
             </Table>
           </TableContainer>
         )}
-      </Paper>
+      </Box>
     </Box>
   );
 }

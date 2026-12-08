@@ -4,8 +4,8 @@ export const dialogHeaderSx: SxProps<Theme> = {
   px: { xs: 2, sm: 2.5 },
   pt: { xs: 2, sm: 2.5 },
   pb: 1.5,
-  borderBottom: 1,
-  borderColor: 'divider',
+  // borderBottom: 1,
+  // borderColor: "divider",
 };
 
 export const dialogTitleSx: SxProps<Theme> = {
@@ -47,5 +47,6 @@ export const pageContentPaperSx: SxProps<Theme> = {
   borderBottomLeftRadius: 2,
   borderBottomRightRadius: 2,
   overflow: 'hidden',
+  boxShadow: '0 4px 16px rgba(19, 19, 19, 0.06)',
   mb: 2,
 };

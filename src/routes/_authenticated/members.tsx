@@ -6,7 +6,6 @@ import {
   Box,
   Button,
   Chip,
-  Paper,
   Stack,
   Table,
   TableBody,
@@ -22,6 +21,7 @@ import {
   resendInvitation,
 } from '../../features/members/api/membersApi';
 import { InviteMemberDialog } from '../../features/members/components/InviteMemberDialog';
+import { formatRoleLabel } from '../../features/members/roleUtils';
 import { toast } from 'react-toastify';
 import { getCurrentUser } from '../../features/auth/api/authApi';
 import {
@@ -32,11 +32,7 @@ import {
   dataTableHeadRowSx,
   dataTablePrimaryCellSx,
 } from '../../components/table/tableStyles';
-import {
-  pageHeaderPaperSx,
-  pageHeaderTitleSx,
-  pageContentPaperSx,
-} from '../../components/page/pageStyles';
+import { pageHeaderTitleSx } from '../../components/page/pageStyles';
 
 export const Route = createFileRoute('/_authenticated/members')({
   beforeLoad: async ({ context }) => {
@@ -95,7 +91,13 @@ function MembersPage() {
   return (
     <>
       <Box>
-        <Paper variant="outlined" sx={pageHeaderPaperSx}>
+        <Box
+          sx={{
+            px: { xs: 1, sm: 2 },
+            pt: { xs: 1, sm: 2 },
+            pb: 3,
+          }}
+        >
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
             spacing={2}
@@ -116,14 +118,21 @@ function MembersPage() {
 
             <Button
               variant="contained"
+              sx={{
+                bgcolor: 'brand.cta',
+                color: 'secondary.contrastText',
+                '&:hover': {
+                  bgcolor: 'brand.ctaHover',
+                },
+              }}
               onClick={() => setInviteDialogOpen(true)}
             >
               Invite member
             </Button>
           </Stack>
-        </Paper>
+        </Box>
 
-        <Paper variant="outlined" sx={pageContentPaperSx}>
+        <Box>
           {invitationsQuery.isLoading && (
             <Box sx={{ p: 3 }}>
               <Typography color="text.secondary">
@@ -171,7 +180,11 @@ function MembersPage() {
                         }}
                       >
                         {invitation.roles.map((role) => (
-                          <Chip key={role.id} label={role.name} size="small" />
+                          <Chip
+                            key={role.id}
+                            label={formatRoleLabel(role.name)}
+                            size="small"
+                          />
                         ))}
                       </Stack>
                     </TableCell>
@@ -180,10 +193,19 @@ function MembersPage() {
                       <Chip
                         label={invitation.status}
                         size="small"
-                        color={
+                        color="default"
+                        sx={
                           invitation.status === 'PENDING'
-                            ? 'warning'
-                            : 'default'
+                            ? {
+                                bgcolor: 'status.pending',
+                                color: 'status.pendingText',
+                              }
+                            : invitation.status === 'ACCEPTED'
+                              ? {
+                                  bgcolor: 'status.accepted',
+                                  color: 'status.acceptedText',
+                                }
+                              : undefined
                         }
                       />
                     </TableCell>
@@ -207,6 +229,13 @@ function MembersPage() {
                         {invitation.status === 'PENDING' && (
                           <Button
                             size="small"
+                            sx={{
+                              bgcolor: 'brand.cta',
+                              color: 'secondary.contrastText',
+                              '&:hover': {
+                                bgcolor: 'brand.ctaHover',
+                              },
+                            }}
                             variant="contained"
                             onClick={() => resendMutation.mutate(invitation.id)}
                             disabled={resendingInvitationId === invitation.id}
@@ -235,7 +264,7 @@ function MembersPage() {
               </TableBody>
             </Table>
           </TableContainer>
-        </Paper>
+        </Box>
       </Box>
 
       <InviteMemberDialog

@@ -8,16 +8,14 @@ export function AuthBrandPanel() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: 'primary.main',
-        color: 'primary.contrastText',
+        bgcolor: 'brand.panel',
+        color: 'brand.text',
         px: 6,
+        borderRadius: 3,
+        overflow: 'hidden',
       }}
     >
       <Stack spacing={2} sx={{ maxWidth: 420 }}>
-        <Typography variant="h4" sx={{ fontWeight: 600 }}>
-          Project Intelligence
-        </Typography>
-
         <Typography variant="h6" sx={{ fontWeight: 400 }}>
           Manage your projects with clarity.
         </Typography>

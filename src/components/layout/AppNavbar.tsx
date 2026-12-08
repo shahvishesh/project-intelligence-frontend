@@ -25,25 +25,25 @@ export function AppNavbar() {
       position="static"
       elevation={0}
       sx={{
-        bgcolor: 'background.paper',
-        color: 'text.primary',
+        bgcolor: 'background.default',
+        color: 'brand.text',
       }}
     >
       <Toolbar
         sx={{
           minHeight: 64,
           px: 3,
-          borderBottom: 1,
-          borderColor: 'divider',
         }}
       >
         <Typography
-          variant="h6"
+          variant="brand"
           sx={{
-            fontWeight: 600,
+            color: 'brand.logo',
+            fontSize: '1.8rem',
+            lineHeight: 1,
           }}
         >
-          Project Intelligence
+          Homer
         </Typography>
 
         <Box sx={{ flex: 1 }} />

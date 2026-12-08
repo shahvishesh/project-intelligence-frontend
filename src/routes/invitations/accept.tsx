@@ -203,6 +203,13 @@ function AcceptInvitationPage() {
               size="large"
               fullWidth
               disabled={acceptInvitationMutation.isPending}
+              sx={{
+                bgcolor: 'brand.cta',
+                color: 'secondary.contrastText',
+                '&:hover': {
+                  bgcolor: 'brand.ctaHover',
+                },
+              }}
             >
               {acceptInvitationMutation.isPending
                 ? 'Accepting...'

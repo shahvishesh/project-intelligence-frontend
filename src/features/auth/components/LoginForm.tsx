@@ -97,6 +97,13 @@ export function LoginForm() {
               size="large"
               fullWidth
               disabled={loginMutation.isPending}
+              sx={{
+                bgcolor: 'brand.cta',
+                color: 'secondary.contrastText',
+                '&:hover': {
+                  bgcolor: 'brand.ctaHover',
+                },
+              }}
             >
               {loginMutation.isPending ? 'Signing in...' : 'Sign in'}
             </Button>

@@ -1,12 +1,12 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
-import PeopleIcon from "@mui/icons-material/People";
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import PeopleIcon from '@mui/icons-material/People';
 import {
   Avatar,
   AvatarGroup,
@@ -14,31 +14,26 @@ import {
   Chip,
   Divider,
   IconButton,
-  Paper,
   Stack,
   Tooltip,
   Typography,
-} from "@mui/material";
+} from '@mui/material';
 
-import {
-  pageContentPaperSx,
-  pageHeaderPaperSx,
-  pageHeaderTitleSx,
-} from "../../../components/page/pageStyles";
+import { pageHeaderTitleSx } from '../../../components/page/pageStyles';
 import {
   deleteProject,
   getProject,
-} from "../../../features/projects/api/projectApi";
-import { EditProjectDialog } from "../../../features/projects/components/EditProjectDialog";
-import { ProjectMembersDialog } from "../../../features/projects/components/ProjectMembersDialog";
-import { useProjectAccess } from "../../../features/projects/hooks/useProjectAccess";
-import { getProjectStatusColor } from "../../../features/projects/utils/projectStatus";
-import { useAvailableProjectMembers } from "../../../features/projects/hooks/useAvailableProjectMembers";
-import { ManageProjectMembersDialog } from "../../../features/projects/components/ManageProjectMembersDialog";
-import { queryClient } from "../../../app/queryClient";
-import { DeleteProjectDialog } from "../../../features/projects/components/DeleteProjectDialog";
+} from '../../../features/projects/api/projectApi';
+import { EditProjectDialog } from '../../../features/projects/components/EditProjectDialog';
+import { ProjectMembersDialog } from '../../../features/projects/components/ProjectMembersDialog';
+import { useProjectAccess } from '../../../features/projects/hooks/useProjectAccess';
+import { getProjectStatusColor } from '../../../features/projects/utils/projectStatus';
+import { useAvailableProjectMembers } from '../../../features/projects/hooks/useAvailableProjectMembers';
+import { ManageProjectMembersDialog } from '../../../features/projects/components/ManageProjectMembersDialog';
+import { queryClient } from '../../../app/queryClient';
+import { DeleteProjectDialog } from '../../../features/projects/components/DeleteProjectDialog';
 
-export const Route = createFileRoute("/_authenticated/projects/$projectId")({
+export const Route = createFileRoute('/_authenticated/projects/$projectId')({
   component: ProjectDetailsPage,
 });
 
@@ -52,7 +47,7 @@ function ProjectDetailsPage() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const projectQuery = useQuery({
-    queryKey: ["projects", Number(projectId)],
+    queryKey: ['projects', Number(projectId)],
     queryFn: () => getProject(Number(projectId)),
   });
 
@@ -63,11 +58,11 @@ function ProjectDetailsPage() {
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["projects"],
+        queryKey: ['projects'],
       });
 
       navigate({
-        to: "/projects",
+        to: '/projects',
       });
     },
   });
@@ -88,9 +83,9 @@ function ProjectDetailsPage() {
     );
   }
 
-  const canUpdate = projectAccessQuery.can("PROJECT_UPDATE");
-  const canManageMembers = projectAccessQuery.can("PROJECT_MANAGE_MEMBERS");
-  const canDelete = projectAccessQuery.can("PROJECT_DELETE");
+  const canUpdate = projectAccessQuery.can('PROJECT_UPDATE');
+  const canManageMembers = projectAccessQuery.can('PROJECT_MANAGE_MEMBERS');
+  const canDelete = projectAccessQuery.can('PROJECT_DELETE');
   const project = projectQuery.data;
   const startDate = new Date(project.startDate).toLocaleDateString();
   const endDate = project.endDate
@@ -99,17 +94,23 @@ function ProjectDetailsPage() {
 
   return (
     <Box>
-      <Paper variant="outlined" sx={pageHeaderPaperSx}>
+      <Box
+        sx={{
+          px: { xs: 1, sm: 2 },
+          pt: { xs: 1, sm: 2 },
+          pb: 2,
+        }}
+      >
         <Stack spacing={0.25}>
           <Stack
             direction="row"
             sx={{
-              alignItems: "center",
-              justifyContent: "space-between",
+              alignItems: 'center',
+              justifyContent: 'space-between',
               gap: 2,
             }}
           >
-            <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+            <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
               <Typography variant="h5" sx={pageHeaderTitleSx}>
                 {project.name}
               </Typography>
@@ -120,6 +121,12 @@ function ProjectDetailsPage() {
                     size="small"
                     aria-label="Edit project"
                     onClick={() => setEditDialogOpen(true)}
+                    sx={{
+                      '&:hover': {
+                        color: 'brand.cta',
+                        bgcolor: 'rgba(225, 99, 40, 0.12)',
+                      },
+                    }}
                   >
                     <EditIcon fontSize="small" />
                   </IconButton>
@@ -127,7 +134,15 @@ function ProjectDetailsPage() {
               )}
 
               {canUpdate && canDelete && (
-                <Divider orientation="vertical" flexItem sx={{ mx: 0.25 }} />
+                <Divider
+                  orientation="vertical"
+                  flexItem
+                  sx={{
+                    mx: 0.25,
+                    borderRightWidth: 2,
+                    borderColor: 'surface.border',
+                  }}
+                />
               )}
 
               {canDelete && (
@@ -144,13 +159,19 @@ function ProjectDetailsPage() {
               )}
             </Stack>
 
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
               {canManageMembers && (
                 <Tooltip title="Manage members">
                   <IconButton
                     size="small"
                     aria-label="Manage members"
                     onClick={() => setManageMembersDialogOpen(true)}
+                    sx={{
+                      '&:hover': {
+                        color: 'brand.cta',
+                        bgcolor: 'rgba(225, 99, 40, 0.12)',
+                      },
+                    }}
                   >
                     <PeopleIcon fontSize="small" />
                   </IconButton>
@@ -162,7 +183,7 @@ function ProjectDetailsPage() {
                   <AvatarGroup
                     max={5}
                     sx={{
-                      justifyContent: "flex-start",
+                      justifyContent: 'flex-start',
                     }}
                   >
                     {project.members.map((member) => (
@@ -179,6 +200,12 @@ function ProjectDetailsPage() {
                       size="small"
                       aria-label="View members"
                       onClick={() => setMembersDialogOpen(true)}
+                      sx={{
+                        '&:hover': {
+                          color: 'brand.cta',
+                          bgcolor: 'rgba(225, 99, 40, 0.12)',
+                        },
+                      }}
                     >
                       <ArrowForwardIcon fontSize="small" />
                     </IconButton>
@@ -188,11 +215,24 @@ function ProjectDetailsPage() {
             </Stack>
           </Stack>
 
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Chip
               label={project.status}
               size="small"
               color={getProjectStatusColor(project.status)}
+              sx={
+                project.status === 'ACTIVE'
+                  ? {
+                      bgcolor: 'status.active',
+                      color: 'status.activeText',
+                    }
+                  : project.status === 'PLANNED'
+                    ? {
+                        bgcolor: 'status.planned',
+                        color: 'status.plannedText',
+                      }
+                    : undefined
+              }
             />
 
             <Typography variant="body2" color="text.secondary">
@@ -200,10 +240,18 @@ function ProjectDetailsPage() {
             </Typography>
           </Stack>
         </Stack>
-      </Paper>
+      </Box>
 
-      <Paper variant="outlined" sx={pageContentPaperSx}>
-        <Stack spacing={3} sx={{ p: 3 }}>
+      <Divider
+        sx={{
+          mx: { xs: 1, sm: 2 },
+          mb: 2,
+          borderColor: 'surface.border',
+        }}
+      />
+
+      <Box sx={{ px: { xs: 1, sm: 2 }, pb: 3 }}>
+        <Stack spacing={3}>
           <Box>
             <Stack spacing={1.5}>
               <Box>
@@ -212,13 +260,13 @@ function ProjectDetailsPage() {
                 </Typography>
 
                 <Typography variant="body2" color="text.secondary">
-                  {project.description || "No description"}
+                  {project.description || 'No description'}
                 </Typography>
               </Box>
             </Stack>
           </Box>
         </Stack>
-      </Paper>
+      </Box>
 
       <ProjectMembersDialog
         open={membersDialogOpen}

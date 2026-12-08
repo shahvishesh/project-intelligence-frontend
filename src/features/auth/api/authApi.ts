@@ -108,7 +108,7 @@ export async function acceptInvitation(
   data: AcceptInvitationRequest,
 ): Promise<AcceptInvitationResponse> {
   const response = await apiClient.post<AcceptInvitationResponse>(
-    '/invitations/accept',
+    '/auth/invitations/accept',
     data,
   );
 
