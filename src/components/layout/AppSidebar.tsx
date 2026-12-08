@@ -5,27 +5,27 @@ import {
   ListItemButton,
   ListItemText,
   Typography,
-} from "@mui/material";
-import { useMutation } from "@tanstack/react-query";
-import { Link, useMatchRoute, useNavigate } from "@tanstack/react-router";
+} from '@mui/material';
+import { useMutation } from '@tanstack/react-query';
+import { Link, useMatchRoute, useNavigate } from '@tanstack/react-router';
 
-import { logout } from "../../features/auth/api/authApi";
-import { useAuthorization } from "../../features/auth/hooks/useAuthorization";
-import { tokenStorage } from "../../services/auth/tokenStorage";
+import { logout } from '../../features/auth/api/authApi';
+import { useAuthorization } from '../../features/auth/hooks/useAuthorization';
+import { tokenStorage } from '../../services/auth/tokenStorage';
 
 const navigationItems = [
   {
-    label: "Dashboard",
-    to: "/dashboard",
+    label: 'Dashboard',
+    to: '/dashboard',
   },
   {
-    label: "Members",
-    to: "/members",
-    permission: "MEMBER_VIEW",
+    label: 'Members',
+    to: '/members',
+    permission: 'MEMBER_VIEW',
   },
   {
-    label: "Projects",
-    to: "/projects",
+    label: 'Projects',
+    to: '/projects',
   },
 ] as const;
 
@@ -41,7 +41,7 @@ export function AppSidebar() {
       tokenStorage.clearAccessToken();
 
       navigate({
-        to: "/auth/login",
+        to: '/auth/login',
       });
     },
   });
@@ -53,35 +53,35 @@ export function AppSidebar() {
     px: 2,
     py: 1,
     minHeight: 44,
-    justifyContent: "flex-start",
+    justifyContent: 'flex-start',
 
     border: 1,
-    borderColor: "transparent",
+    borderColor: 'transparent',
 
-    color: "brand.text",
+    color: 'brand.text',
 
-    "& .MuiListItemText-primary": {
-      typography: "body2",
+    '& .MuiListItemText-primary': {
+      typography: 'body2',
     },
 
-    "&:hover": {
-      bgcolor: "action.hover",
-      color: "brand.text",
+    '&:hover': {
+      bgcolor: 'action.hover',
+      color: 'brand.text',
     },
 
-    "&.Mui-selected": {
-      bgcolor: "surface.content",
+    '&.Mui-selected': {
+      bgcolor: 'surface.content',
       // borderColor: "#c9cbc2",
-      color: "brand.text",
+      color: 'brand.text',
       //boxShadow: "0 2px 8px rgba(19, 19, 19, 0.08)",
 
-      "&:hover": {
-        bgcolor: "surface.content",
+      '&:hover': {
+        bgcolor: 'surface.content',
       },
     },
 
-    "&.Mui-selected .MuiListItemText-primary": {
-      typography: "body1",
+    '&.Mui-selected .MuiListItemText-primary': {
+      typography: 'body1',
       fontWeight: 700,
     },
   };
@@ -92,10 +92,10 @@ export function AppSidebar() {
       sx={{
         width: 240,
         flexShrink: 0,
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        bgcolor: "background.default",
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        bgcolor: 'background.default',
       }}
     >
       <Typography
@@ -103,8 +103,8 @@ export function AppSidebar() {
         sx={{
           px: 3,
           py: 2.5,
-          color: "brand.logo",
-          fontSize: "2rem",
+          color: 'brand.logo',
+          fontSize: '2rem',
           lineHeight: 1,
         }}
       >
@@ -113,7 +113,7 @@ export function AppSidebar() {
 
       <List sx={{ py: 1 }}>
         {navigationItems.map((item) => {
-          if ("permission" in item && !can(item.permission)) {
+          if ('permission' in item && !can(item.permission)) {
             return null;
           }
 
@@ -138,19 +138,19 @@ export function AppSidebar() {
         })}
       </List>
 
-      <Box sx={{ mt: "auto", p: 2 }}>
+      <Box sx={{ mt: 'auto', p: 2 }}>
         <Button
           fullWidth
           color="inherit"
           onClick={() => logoutMutation.mutate()}
           disabled={logoutMutation.isPending}
           sx={{
-            justifyContent: "flex-start",
+            justifyContent: 'flex-start',
             px: 2,
-            color: "brand.text",
+            color: 'brand.text',
           }}
         >
-          {logoutMutation.isPending ? "Logging out..." : "Logout"}
+          {logoutMutation.isPending ? 'Logging out...' : 'Logout'}
         </Button>
       </Box>
     </Box>

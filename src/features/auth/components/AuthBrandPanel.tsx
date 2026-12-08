@@ -1,18 +1,18 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Stack, Typography } from '@mui/material';
 
 export function AuthBrandPanel() {
   return (
     <Box
       sx={{
         flex: 1,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "brand.panel",
-        color: "brand.text",
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        bgcolor: 'brand.panel',
+        color: 'brand.text',
         px: 6,
         borderRadius: 3,
-        overflow: "hidden",
+        overflow: 'hidden',
       }}
     >
       <Stack spacing={2} sx={{ maxWidth: 420 }}>

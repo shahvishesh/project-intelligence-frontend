@@ -1,6 +1,6 @@
-import type { CSSProperties } from "react";
-import { createTheme } from "@mui/material/styles";
-import type {} from "@mui/x-date-pickers/themeAugmentation";
+import type { CSSProperties } from 'react';
+import { createTheme } from '@mui/material/styles';
+import type {} from '@mui/x-date-pickers/themeAugmentation';
 
 interface BrandPalette {
   cta: string;
@@ -27,7 +27,7 @@ interface StatusPalette {
   plannedText: string;
 }
 
-declare module "@mui/material/styles" {
+declare module '@mui/material/styles' {
   interface TypographyVariants {
     brand: CSSProperties;
   }
@@ -49,7 +49,7 @@ declare module "@mui/material/styles" {
   }
 }
 
-declare module "@mui/material/Typography" {
+declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     brand: true;
   }
@@ -58,44 +58,44 @@ declare module "@mui/material/Typography" {
 export const appTheme = createTheme({
   palette: {
     primary: {
-      main: "#2563eb",
-      contrastText: "#ffffff",
+      main: '#2563eb',
+      contrastText: '#ffffff',
     },
     secondary: {
-      main: "#0f766e",
-      contrastText: "#ffffff",
+      main: '#0f766e',
+      contrastText: '#ffffff',
     },
     background: {
-      default: "#e9e5d8",
-      paper: "#ffffff",
+      default: '#e9e5d8',
+      paper: '#ffffff',
     },
     surface: {
-      border: "#deded9",
-      content: "#f9f4ee",
+      border: '#deded9',
+      content: '#f9f4ee',
     },
     status: {
-      active: "#DCEEDB",
-      activeText: "#2F6B38",
-      accepted: "#DCEEDB",
-      acceptedText: "#2F6B38",
-      pending: "#F7E8B8",
-      pendingText: "#765A16",
-      planned: "#D9EEF2",
-      plannedText: "#0E6570",
+      active: '#DCEEDB',
+      activeText: '#2F6B38',
+      accepted: '#DCEEDB',
+      acceptedText: '#2F6B38',
+      pending: '#F7E8B8',
+      pendingText: '#765A16',
+      planned: '#D9EEF2',
+      plannedText: '#0E6570',
     },
     brand: {
-      cta: "#e16328",
-      ctaHover: "#D95F23",
-      ink: "#131313",
-      logo: "#1f1f1f",
-      panel: "#f9f4ee",
-      text: "#131313",
+      cta: '#e16328',
+      ctaHover: '#D95F23',
+      ink: '#131313',
+      logo: '#1f1f1f',
+      panel: '#f9f4ee',
+      text: '#131313',
     },
     text: {
-      primary: "#172033",
-      secondary: "#667085",
+      primary: '#172033',
+      secondary: '#667085',
     },
-    divider: "#e4e7ec",
+    divider: '#e4e7ec',
   },
   shape: {
     borderRadius: 10,
@@ -105,27 +105,27 @@ export const appTheme = createTheme({
     h1: {
       fontFamily: '"Bricolage Grotesque", sans-serif',
       fontWeight: 700,
-      letterSpacing: "-0.02em",
+      letterSpacing: '-0.02em',
     },
     h2: {
       fontFamily: '"Bricolage Grotesque", sans-serif',
       fontWeight: 700,
-      letterSpacing: "-0.02em",
+      letterSpacing: '-0.02em',
     },
     h3: {
       fontFamily: '"Bricolage Grotesque", sans-serif',
       fontWeight: 700,
-      letterSpacing: "-0.015em",
+      letterSpacing: '-0.015em',
     },
     h4: {
       fontFamily: '"Bricolage Grotesque", sans-serif',
       fontWeight: 700,
-      letterSpacing: "-0.015em",
+      letterSpacing: '-0.015em',
     },
     h5: {
       fontFamily: '"Bricolage Grotesque", sans-serif',
       fontWeight: 700,
-      letterSpacing: "-0.01em",
+      letterSpacing: '-0.01em',
     },
     h6: {
       fontFamily: '"Bricolage Grotesque", sans-serif',
@@ -137,7 +137,7 @@ export const appTheme = createTheme({
     },
     button: {
       fontWeight: 600,
-      textTransform: "none",
+      textTransform: 'none',
     },
   },
   components: {
@@ -154,14 +154,14 @@ export const appTheme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          backgroundColor: "#fffef1",
-          "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#e16328",
+          backgroundColor: '#fffef1',
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#e16328',
           },
-          "& .MuiOutlinedInput-input:-webkit-autofill": {
-            WebkitBoxShadow: "0 0 0 100px #fffef1 inset",
-            WebkitTextFillColor: "#131313",
-            caretColor: "#131313",
+          '& .MuiOutlinedInput-input:-webkit-autofill': {
+            WebkitBoxShadow: '0 0 0 100px #fffef1 inset',
+            WebkitTextFillColor: '#131313',
+            caretColor: '#131313',
           },
         },
       },
@@ -169,8 +169,8 @@ export const appTheme = createTheme({
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          "&.Mui-focused": {
-            color: "#e16328",
+          '&.Mui-focused': {
+            color: '#e16328',
           },
         },
       },
@@ -178,9 +178,10 @@ export const appTheme = createTheme({
     MuiPickersOutlinedInput: {
       styleOverrides: {
         root: {
-          "&.Mui-focused:not(.Mui-error) .MuiPickersOutlinedInput-notchedOutline": {
-            borderColor: "#e16328",
-          },
+          '&.Mui-focused:not(.Mui-error) .MuiPickersOutlinedInput-notchedOutline':
+            {
+              borderColor: '#e16328',
+            },
         },
       },
     },

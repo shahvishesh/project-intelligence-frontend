@@ -1,12 +1,12 @@
-import { apiClient } from "../../../services/api/apiClient";
+import { apiClient } from '../../../services/api/apiClient';
 
-export type ProjectStatus = "PLANNED" | "ACTIVE" | "COMPLETED" | "CANCELLED";
+export type ProjectStatus = 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED';
 
 export const PROJECT_STATUSES: ProjectStatus[] = [
-  "PLANNED",
-  "ACTIVE",
-  "COMPLETED",
-  "CANCELLED",
+  'PLANNED',
+  'ACTIVE',
+  'COMPLETED',
+  'CANCELLED',
 ];
 
 export interface ProjectRole {
@@ -30,7 +30,7 @@ export interface ProjectsResponse {
 }
 
 export async function getProjects(): Promise<Project[]> {
-  const response = await apiClient.get<ProjectsResponse>("/projects");
+  const response = await apiClient.get<ProjectsResponse>('/projects');
 
   return response.data.data;
 }
@@ -142,7 +142,7 @@ export interface UpdateProjectMembersResponse {
 export async function updateProjectMembers(
   projectId: number,
   data: UpdateProjectMembersRequest,
-): Promise<UpdateProjectMembersResponse["data"]> {
+): Promise<UpdateProjectMembersResponse['data']> {
   const response = await apiClient.patch<UpdateProjectMembersResponse>(
     `/projects/${projectId}/members`,
     data,
@@ -201,7 +201,7 @@ export async function createProject(
   data: CreateProjectRequest,
 ): Promise<CreatedProject> {
   const response = await apiClient.post<CreateProjectResponse>(
-    "/projects/create",
+    '/projects/create',
     data,
   );
 
@@ -212,7 +212,7 @@ export async function getCreateProjectAvailableMembers(): Promise<
   AvailableProjectMember[]
 > {
   const response = await apiClient.get<AvailableProjectMembersResponse>(
-    "/projects/available-members",
+    '/projects/available-members',
   );
 
   return response.data.data;

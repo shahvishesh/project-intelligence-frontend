@@ -1,5 +1,5 @@
-import { apiClient } from "../../../services/api/apiClient";
-import { publicApiClient } from "../../../services/api/publicApiClient";
+import { apiClient } from '../../../services/api/apiClient';
+import { publicApiClient } from '../../../services/api/publicApiClient';
 
 export type LoginRequest = {
   email: string;
@@ -23,7 +23,7 @@ export type LoginResponse = {
 
 export async function login(data: LoginRequest): Promise<LoginResponse> {
   const response = await publicApiClient.post<LoginResponse>(
-    "/auth/login",
+    '/auth/login',
     data,
   );
 
@@ -53,7 +53,7 @@ export async function register(
   data: RegisterRequest,
 ): Promise<RegisterResponse> {
   const response = await publicApiClient.post<RegisterResponse>(
-    "/auth/register",
+    '/auth/register',
     data,
   );
 
@@ -61,7 +61,7 @@ export async function register(
 }
 
 export async function logout(): Promise<void> {
-  await apiClient.post("/auth/logout");
+  await apiClient.post('/auth/logout');
 }
 
 export interface CurrentUserRole {
@@ -89,7 +89,7 @@ export interface CurrentUserResponse {
 }
 
 export async function getCurrentUser(): Promise<CurrentUser> {
-  const response = await apiClient.get<CurrentUserResponse>("/auth/me");
+  const response = await apiClient.get<CurrentUserResponse>('/auth/me');
 
   return response.data.data;
 }
@@ -108,7 +108,7 @@ export async function acceptInvitation(
   data: AcceptInvitationRequest,
 ): Promise<AcceptInvitationResponse> {
   const response = await apiClient.post<AcceptInvitationResponse>(
-    "/auth/invitations/accept",
+    '/auth/invitations/accept',
     data,
   );
 
@@ -130,7 +130,7 @@ export async function validateInvitation(
   token: string,
 ): Promise<ValidateInvitationResponse> {
   const response = await apiClient.get<ValidateInvitationResponse>(
-    "/invitations/validate",
+    '/invitations/validate',
     {
       params: {
         token,

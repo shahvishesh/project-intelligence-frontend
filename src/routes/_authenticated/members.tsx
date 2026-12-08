@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 import {
   Box,
   Button,
@@ -14,16 +14,16 @@ import {
   TableHead,
   TableRow,
   Typography,
-} from "@mui/material";
+} from '@mui/material';
 
 import {
   getInvitations,
   resendInvitation,
-} from "../../features/members/api/membersApi";
-import { InviteMemberDialog } from "../../features/members/components/InviteMemberDialog";
-import { formatRoleLabel } from "../../features/members/roleUtils";
-import { toast } from "react-toastify";
-import { getCurrentUser } from "../../features/auth/api/authApi";
+} from '../../features/members/api/membersApi';
+import { InviteMemberDialog } from '../../features/members/components/InviteMemberDialog';
+import { formatRoleLabel } from '../../features/members/roleUtils';
+import { toast } from 'react-toastify';
+import { getCurrentUser } from '../../features/auth/api/authApi';
 import {
   dataTableActionsCellSx,
   dataTableActionsStackSx,
@@ -31,22 +31,22 @@ import {
   dataTableEmptyStateCellSx,
   dataTableHeadRowSx,
   dataTablePrimaryCellSx,
-} from "../../components/table/tableStyles";
-import { pageHeaderTitleSx } from "../../components/page/pageStyles";
+} from '../../components/table/tableStyles';
+import { pageHeaderTitleSx } from '../../components/page/pageStyles';
 
-export const Route = createFileRoute("/_authenticated/members")({
+export const Route = createFileRoute('/_authenticated/members')({
   beforeLoad: async ({ context }) => {
     const currentUser = await context.queryClient.query({
-      queryKey: ["auth", "me"],
+      queryKey: ['auth', 'me'],
       queryFn: getCurrentUser,
     });
 
     const canViewMembers =
-      currentUser.systemPermissions.includes("MEMBER_VIEW");
+      currentUser.systemPermissions.includes('MEMBER_VIEW');
 
     if (!canViewMembers) {
       throw redirect({
-        to: "/forbidden",
+        to: '/forbidden',
       });
     }
   },
@@ -58,7 +58,7 @@ function MembersPage() {
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
 
   const invitationsQuery = useQuery({
-    queryKey: ["invitations"],
+    queryKey: ['invitations'],
     queryFn: getInvitations,
   });
 
@@ -99,11 +99,11 @@ function MembersPage() {
           }}
         >
           <Stack
-            direction={{ xs: "column", sm: "row" }}
+            direction={{ xs: 'column', sm: 'row' }}
             spacing={2}
             sx={{
-              justifyContent: "space-between",
-              alignItems: { xs: "stretch", sm: "flex-start" },
+              justifyContent: 'space-between',
+              alignItems: { xs: 'stretch', sm: 'flex-start' },
             }}
           >
             <Stack spacing={0.25}>
@@ -119,10 +119,10 @@ function MembersPage() {
             <Button
               variant="contained"
               sx={{
-                bgcolor: "brand.cta",
-                color: "secondary.contrastText",
-                "&:hover": {
-                  bgcolor: "brand.ctaHover",
+                bgcolor: 'brand.cta',
+                color: 'secondary.contrastText',
+                '&:hover': {
+                  bgcolor: 'brand.ctaHover',
                 },
               }}
               onClick={() => setInviteDialogOpen(true)}
@@ -175,7 +175,7 @@ function MembersPage() {
                         direction="row"
                         spacing={0.5}
                         sx={{
-                          flexWrap: "wrap",
+                          flexWrap: 'wrap',
                           gap: 0.5,
                         }}
                       >
@@ -195,15 +195,15 @@ function MembersPage() {
                         size="small"
                         color="default"
                         sx={
-                          invitation.status === "PENDING"
+                          invitation.status === 'PENDING'
                             ? {
-                                bgcolor: "status.pending",
-                                color: "status.pendingText",
+                                bgcolor: 'status.pending',
+                                color: 'status.pendingText',
                               }
-                            : invitation.status === "ACCEPTED"
+                            : invitation.status === 'ACCEPTED'
                               ? {
-                                  bgcolor: "status.accepted",
-                                  color: "status.acceptedText",
+                                  bgcolor: 'status.accepted',
+                                  color: 'status.acceptedText',
                                 }
                               : undefined
                         }
@@ -226,14 +226,14 @@ function MembersPage() {
                         spacing={1}
                         sx={dataTableActionsStackSx}
                       >
-                        {invitation.status === "PENDING" && (
+                        {invitation.status === 'PENDING' && (
                           <Button
                             size="small"
                             sx={{
-                              bgcolor: "brand.cta",
-                              color: "secondary.contrastText",
-                              "&:hover": {
-                                bgcolor: "brand.ctaHover",
+                              bgcolor: 'brand.cta',
+                              color: 'secondary.contrastText',
+                              '&:hover': {
+                                bgcolor: 'brand.ctaHover',
                               },
                             }}
                             variant="contained"
@@ -241,8 +241,8 @@ function MembersPage() {
                             disabled={resendingInvitationId === invitation.id}
                           >
                             {resendingInvitationId === invitation.id
-                              ? "Resending..."
-                              : "Resend"}
+                              ? 'Resending...'
+                              : 'Resend'}
                           </Button>
                         )}
                       </Stack>

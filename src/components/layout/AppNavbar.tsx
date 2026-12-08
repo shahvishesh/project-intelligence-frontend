@@ -1,9 +1,9 @@
-import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
-import { useNavigate } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material';
+import { useNavigate } from '@tanstack/react-router';
+import { useMutation } from '@tanstack/react-query';
 
-import { logout } from "../../features/auth/api/authApi";
-import { tokenStorage } from "../../services/auth/tokenStorage";
+import { logout } from '../../features/auth/api/authApi';
+import { tokenStorage } from '../../services/auth/tokenStorage';
 
 export function AppNavbar() {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ export function AppNavbar() {
       tokenStorage.clearAccessToken();
 
       navigate({
-        to: "/auth/login",
+        to: '/auth/login',
       });
     },
   });
@@ -25,8 +25,8 @@ export function AppNavbar() {
       position="static"
       elevation={0}
       sx={{
-        bgcolor: "background.default",
-        color: "brand.text",
+        bgcolor: 'background.default',
+        color: 'brand.text',
       }}
     >
       <Toolbar
@@ -38,8 +38,8 @@ export function AppNavbar() {
         <Typography
           variant="brand"
           sx={{
-            color: "brand.logo",
-            fontSize: "1.8rem",
+            color: 'brand.logo',
+            fontSize: '1.8rem',
             lineHeight: 1,
           }}
         >
@@ -53,10 +53,10 @@ export function AppNavbar() {
           onClick={() => logoutMutation.mutate()}
           disabled={logoutMutation.isPending}
           sx={{
-            textTransform: "none",
+            textTransform: 'none',
           }}
         >
-          {logoutMutation.isPending ? "Logging out..." : "Logout"}
+          {logoutMutation.isPending ? 'Logging out...' : 'Logout'}
         </Button>
       </Toolbar>
     </AppBar>

@@ -1,7 +1,7 @@
-import { useEffect } from "react";
-import { useMutation } from "@tanstack/react-query";
-import dayjs, { Dayjs } from "dayjs";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { useEffect } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import dayjs, { Dayjs } from 'dayjs';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import {
   Button,
   Dialog,
@@ -13,22 +13,22 @@ import {
   Stack,
   TextField,
   Typography,
-} from "@mui/material";
-import { Controller, useForm, useWatch } from "react-hook-form";
+} from '@mui/material';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 
-import { queryClient } from "../../../app/queryClient";
+import { queryClient } from '../../../app/queryClient';
 import {
   dialogContentSx,
   dialogHeaderSx,
   dialogTitleSx,
-} from "../../../components/page/pageStyles";
+} from '../../../components/page/pageStyles';
 import {
   PROJECT_STATUSES,
   updateProject,
   type ProjectDetails,
   type ProjectStatus,
   type UpdateProjectRequest,
-} from "../api/projectApi";
+} from '../api/projectApi';
 
 interface EditProjectDialogProps {
   open: boolean;
@@ -58,7 +58,7 @@ export function EditProjectDialog({
   } = useForm<EditProjectForm>({
     defaultValues: {
       name: project.name,
-      description: project.description ?? "",
+      description: project.description ?? '',
       status: project.status,
       startDate: dayjs(project.startDate),
       endDate: project.endDate ? dayjs(project.endDate) : null,
@@ -67,7 +67,7 @@ export function EditProjectDialog({
 
   const startDate = useWatch({
     control,
-    name: "startDate",
+    name: 'startDate',
   });
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export function EditProjectDialog({
 
     reset({
       name: project.name,
-      description: project.description ?? "",
+      description: project.description ?? '',
       status: project.status,
       startDate: dayjs(project.startDate),
       endDate: project.endDate ? dayjs(project.endDate) : null,
@@ -88,7 +88,7 @@ export function EditProjectDialog({
     mutationFn: (data: UpdateProjectRequest) => updateProject(project.id, data),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["projects"],
+        queryKey: ['projects'],
       });
 
       onClose();
@@ -113,14 +113,14 @@ export function EditProjectDialog({
 
     const startDateChanged = !values.startDate?.isSame(
       originalStartDate,
-      "day",
+      'day',
     );
 
     const endDateChanged =
       originalEndDate === null
         ? values.endDate !== null
         : values.endDate === null ||
-          !values.endDate.isSame(originalEndDate, "day");
+          !values.endDate.isSame(originalEndDate, 'day');
 
     const data: UpdateProjectRequest = {};
 
@@ -137,11 +137,11 @@ export function EditProjectDialog({
     }
 
     if (startDateChanged) {
-      data.startDate = values.startDate?.format("YYYY-MM-DD");
+      data.startDate = values.startDate?.format('YYYY-MM-DD');
     }
 
     if (endDateChanged) {
-      data.endDate = values.endDate?.format("YYYY-MM-DD") ?? null;
+      data.endDate = values.endDate?.format('YYYY-MM-DD') ?? null;
     }
 
     if (Object.keys(data).length === 0) {
@@ -180,9 +180,9 @@ export function EditProjectDialog({
           <TextField
             label="Project name"
             fullWidth
-            {...register("name", {
+            {...register('name', {
               validate: (value) =>
-                value.trim().length > 0 || "Project name is required",
+                value.trim().length > 0 || 'Project name is required',
             })}
             error={!!errors.name}
             helperText={errors.name?.message}
@@ -193,7 +193,7 @@ export function EditProjectDialog({
             fullWidth
             multiline
             minRows={3}
-            {...register("description")}
+            {...register('description')}
           />
 
           <Controller
@@ -227,7 +227,7 @@ export function EditProjectDialog({
             name="startDate"
             control={control}
             rules={{
-              required: "Start date is required",
+              required: 'Start date is required',
             }}
             render={({ field }) => (
               <DatePicker
@@ -256,8 +256,8 @@ export function EditProjectDialog({
                 }
 
                 return (
-                  !value.isBefore(startDate, "day") ||
-                  "End date cannot be before start date"
+                  !value.isBefore(startDate, 'day') ||
+                  'End date cannot be before start date'
                 );
               },
             }}

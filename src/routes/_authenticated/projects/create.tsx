@@ -1,8 +1,8 @@
-import { useEffect } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useEffect } from 'react';
+import { useMutation } from '@tanstack/react-query';
 
-import type { Dayjs } from "dayjs";
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import type { Dayjs } from 'dayjs';
+import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import {
   Autocomplete,
   Box,
@@ -11,35 +11,35 @@ import {
   Stack,
   TextField,
   Typography,
-} from "@mui/material";
-import { Controller, useForm, useWatch } from "react-hook-form";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+} from '@mui/material';
+import { Controller, useForm, useWatch } from 'react-hook-form';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import { pageHeaderTitleSx } from "../../../components/page/pageStyles";
+import { pageHeaderTitleSx } from '../../../components/page/pageStyles';
 import {
   createProject,
   type CreateProjectRequest,
-} from "../../../features/projects/api/projectApi";
+} from '../../../features/projects/api/projectApi';
 import {
   autocompletePopperProps,
   autocompletePopupPaperSx,
   autocompletePopupListboxSx,
   autocompleteOptionCheckboxSx,
-} from "../../../components/form/autocompleteStyles";
-import { getCurrentUser } from "../../../features/auth/api/authApi";
-import { useCreateProjectAvailableMembers } from "../../../features/projects/hooks/useCreateProjectAvailableMembers";
-import { queryClient } from "../../../app/queryClient";
+} from '../../../components/form/autocompleteStyles';
+import { getCurrentUser } from '../../../features/auth/api/authApi';
+import { useCreateProjectAvailableMembers } from '../../../features/projects/hooks/useCreateProjectAvailableMembers';
+import { queryClient } from '../../../app/queryClient';
 
-export const Route = createFileRoute("/_authenticated/projects/create")({
+export const Route = createFileRoute('/_authenticated/projects/create')({
   beforeLoad: async ({ context }) => {
     const currentUser = await context.queryClient.query({
-      queryKey: ["auth", "me"],
+      queryKey: ['auth', 'me'],
       queryFn: getCurrentUser,
     });
 
-    if (!currentUser.systemPermissions.includes("PROJECT_CREATE")) {
+    if (!currentUser.systemPermissions.includes('PROJECT_CREATE')) {
       throw redirect({
-        to: "/forbidden",
+        to: '/forbidden',
       });
     }
   },
@@ -72,8 +72,8 @@ function CreateProjectPage() {
     formState: { errors },
   } = useForm<CreateProjectForm>({
     defaultValues: {
-      name: "",
-      description: "",
+      name: '',
+      description: '',
       startDate: null,
       endDate: null,
       projectManagers: [],
@@ -86,11 +86,11 @@ function CreateProjectPage() {
 
     onSuccess: async (project) => {
       await queryClient.invalidateQueries({
-        queryKey: ["projects"],
+        queryKey: ['projects'],
       });
 
       navigate({
-        to: "/projects/$projectId",
+        to: '/projects/$projectId',
         params: {
           projectId: String(project.id),
         },
@@ -100,23 +100,23 @@ function CreateProjectPage() {
 
   const startDate = useWatch({
     control,
-    name: "startDate",
+    name: 'startDate',
   });
 
   const projectManagers = useWatch({
     control,
-    name: "projectManagers",
+    name: 'projectManagers',
   });
 
   const projectMembers = useWatch({
     control,
-    name: "projectMembers",
+    name: 'projectMembers',
   });
 
   useEffect(() => {
     reset({
-      name: "",
-      description: "",
+      name: '',
+      description: '',
       startDate: null,
       endDate: null,
       projectManagers: [],
@@ -128,12 +128,12 @@ function CreateProjectPage() {
     const data: CreateProjectRequest = {
       name: values.name.trim(),
       description: values.description.trim() || undefined,
-      startDate: values.startDate!.format("YYYY-MM-DD"),
+      startDate: values.startDate!.format('YYYY-MM-DD'),
       projectManagers: values.projectManagers,
       projectMembers: values.projectMembers,
       ...(values.endDate
         ? {
-            endDate: values.endDate.format("YYYY-MM-DD"),
+            endDate: values.endDate.format('YYYY-MM-DD'),
           }
         : {}),
     };
@@ -165,8 +165,8 @@ function CreateProjectPage() {
         sx={{
           px: { xs: 1, sm: 2 },
           pb: 3,
-          "& .MuiOutlinedInput-root": {
-            backgroundColor: "surface.content",
+          '& .MuiOutlinedInput-root': {
+            backgroundColor: 'surface.content',
           },
         }}
       >
@@ -174,9 +174,9 @@ function CreateProjectPage() {
           <TextField
             label="Project name"
             fullWidth
-            {...register("name", {
+            {...register('name', {
               validate: (value) =>
-                value.trim().length > 0 || "Project name is required",
+                value.trim().length > 0 || 'Project name is required',
             })}
             error={!!errors.name}
             helperText={errors.name?.message}
@@ -187,14 +187,14 @@ function CreateProjectPage() {
             fullWidth
             multiline
             minRows={3}
-            {...register("description")}
+            {...register('description')}
           />
 
           <Controller
             name="startDate"
             control={control}
             rules={{
-              required: "Start date is required",
+              required: 'Start date is required',
             }}
             render={({ field }) => (
               <DatePicker
@@ -223,8 +223,8 @@ function CreateProjectPage() {
                 }
 
                 return (
-                  !value.isBefore(startDate, "day") ||
-                  "End date cannot be before start date"
+                  !value.isBefore(startDate, 'day') ||
+                  'End date cannot be before start date'
                 );
               },
             }}
@@ -295,7 +295,7 @@ function CreateProjectPage() {
                       error={isMembersError}
                       helperText={
                         isMembersError
-                          ? "Failed to load available members"
+                          ? 'Failed to load available members'
                           : undefined
                       }
                     />
@@ -354,7 +354,7 @@ function CreateProjectPage() {
                       error={isMembersError}
                       helperText={
                         isMembersError
-                          ? "Failed to load available members"
+                          ? 'Failed to load available members'
                           : undefined
                       }
                     />
@@ -373,16 +373,16 @@ function CreateProjectPage() {
           <Stack
             direction="row"
             sx={{
-              justifyContent: "flex-end",
+              justifyContent: 'flex-end',
               gap: 1,
             }}
           >
             <Button
               variant="text"
-              sx={{ color: "brand.cta" }}
+              sx={{ color: 'brand.cta' }}
               onClick={() =>
                 navigate({
-                  to: "/projects",
+                  to: '/projects',
                 })
               }
               disabled={createProjectMutation.isPending}
@@ -395,10 +395,10 @@ function CreateProjectPage() {
               onClick={handleSubmit(onSubmit)}
               loading={createProjectMutation.isPending}
               sx={{
-                bgcolor: "brand.cta",
-                color: "secondary.contrastText",
-                "&:hover": {
-                  bgcolor: "brand.ctaHover",
+                bgcolor: 'brand.cta',
+                color: 'secondary.contrastText',
+                '&:hover': {
+                  bgcolor: 'brand.ctaHover',
                 },
               }}
             >

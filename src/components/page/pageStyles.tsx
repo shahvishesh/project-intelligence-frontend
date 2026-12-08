@@ -1,4 +1,4 @@
-import type { SxProps, Theme } from "@mui/material/styles";
+import type { SxProps, Theme } from '@mui/material/styles';
 
 export const dialogHeaderSx: SxProps<Theme> = {
   px: { xs: 2, sm: 2.5 },
@@ -17,7 +17,7 @@ export const dialogContentSx: SxProps<Theme> = {
   pt: 3,
   mt: 1.5,
   pb: { xs: 2, sm: 2.5 },
-  overflowY: "visible",
+  overflowY: 'visible',
 };
 
 export const pageHeaderPaperSx: SxProps<Theme> = {
@@ -28,7 +28,7 @@ export const pageHeaderPaperSx: SxProps<Theme> = {
   borderRadius: 2,
   borderBottomLeftRadius: 0,
   borderBottomRightRadius: 0,
-  overflow: "hidden",
+  overflow: 'hidden',
 };
 
 export const pageHeaderStackSx: SxProps<Theme> = {
@@ -46,7 +46,7 @@ export const pageContentPaperSx: SxProps<Theme> = {
   borderTopRightRadius: 0,
   borderBottomLeftRadius: 2,
   borderBottomRightRadius: 2,
-  overflow: "hidden",
-  boxShadow: "0 4px 16px rgba(19, 19, 19, 0.06)",
+  overflow: 'hidden',
+  boxShadow: '0 4px 16px rgba(19, 19, 19, 0.06)',
   mb: 2,
 };

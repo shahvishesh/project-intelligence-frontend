@@ -1,10 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from '@tanstack/react-query';
 
-import { getProjectAccess } from "../api/projectApi";
+import { getProjectAccess } from '../api/projectApi';
 
 export function useProjectAccess(projectId: number) {
   const query = useQuery({
-    queryKey: ["projects", projectId, "access"],
+    queryKey: ['projects', projectId, 'access'],
     queryFn: () => getProjectAccess(projectId),
   });
 

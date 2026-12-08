@@ -7,13 +7,13 @@ import {
   FormHelperText,
   Stack,
   Typography,
-} from "@mui/material";
+} from '@mui/material';
 
 import {
   dialogContentSx,
   dialogHeaderSx,
   dialogTitleSx,
-} from "../../../components/page/pageStyles";
+} from '../../../components/page/pageStyles';
 
 interface DeleteProjectDialogProps {
   open: boolean;
@@ -61,7 +61,9 @@ export function DeleteProjectDialog({
             Are you sure you want to delete <strong>{projectName}</strong>?
           </Typography>
 
-          {errorMessage && <FormHelperText error>{errorMessage}</FormHelperText>}
+          {errorMessage && (
+            <FormHelperText error>{errorMessage}</FormHelperText>
+          )}
         </Stack>
       </DialogContent>
 
