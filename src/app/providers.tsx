@@ -9,6 +9,8 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 type AppProvidersProps = {
   children: ReactNode;
 };
+  children: ReactNode;
+};
 
 export function AppProviders({ children }: AppProvidersProps) {
   return (
@@ -29,3 +31,4 @@ export function AppProviders({ children }: AppProvidersProps) {
     </LocalizationProvider>
   );
 }
+
